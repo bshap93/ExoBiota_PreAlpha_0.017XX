@@ -1,0 +1,199 @@
+{
+    "projectFileVersion": 3,
+    "sourceFiles": [
+        "**/*.yarn"
+    ],
+    "excludeFiles": [],
+    "localisation": {
+        "en": {
+            "assets": "."
+        }
+    },
+    "baseLanguage": "en",
+    "compilerOptions": {
+        "yarnScriptEditor": {
+            "projectGraphPositions": {
+                "GenericFlowerGreeting.yarn": {
+                    "x": 12,
+                    "y": 12
+                },
+                "StartRoomOtherPod.yarn": {
+                    "x": 282,
+                    "y": 12
+                },
+                "StartRoomPlayerPod.yarn": {
+                    "x": 552,
+                    "y": 12
+                },
+                "NimesisIntroduction.yarn": {
+                    "x": 2442,
+                    "y": 12
+                },
+                "ExpositoryPneumaticWar.yarn": {
+                    "x": 4355,
+                    "y": 1612
+                },
+                "ExpositoryTheKinship.yarn": {
+                    "x": 4005,
+                    "y": 1227
+                },
+                "FormerPlaceOfWorshipChapel.yarn": {
+                    "x": 4013.4190476190474,
+                    "y": 358
+                },
+                "OutcastKinMotileIntro.yarn": {
+                    "x": 4050.6190476190477,
+                    "y": 723
+                },
+                "AboutTheStoreHylic.yarn": {
+                    "x": 4355,
+                    "y": 1240.3333333333335
+                },
+                "DiplomacyHylicDiplomat.yarn": {
+                    "x": 4705,
+                    "y": 1227
+                },
+                "ZinniaSerumTreatment.yarn": {
+                    "x": 4383.419047619048,
+                    "y": 378
+                },
+                "SapientSheoliteChurch.yarn": {
+                    "x": 2712,
+                    "y": 12
+                },
+                "WhatTheyDidToMe.yarn": {
+                    "x": 1365.8333333333333,
+                    "y": 3930
+                },
+                "WombKeeperStart.yarn": {
+                    "x": 1285.9,
+                    "y": 1817
+                },
+                "GeneralQuestionsWombKeeper.yarn": {
+                    "x": 1787,
+                    "y": 3595
+                },
+                "QuestionsAboutBeingLeftHere.yarn": {
+                    "x": 1542.3333333333333,
+                    "y": 4301
+                },
+                "WhatNowWombKeeper.yarn": {
+                    "x": 956,
+                    "y": 2893
+                },
+                "ZinniaDiscussesHerQuest.yarn": {
+                    "x": 37,
+                    "y": 3766
+                },
+                "ZinniaIntroduction.yarn": {
+                    "x": 21.5,
+                    "y": 1817
+                },
+                "AfterAcceptingQuest.yarn": {
+                    "x": 230.5,
+                    "y": 2583
+                },
+                "InitialQuestionsForZinnia.yarn": {
+                    "x": 12,
+                    "y": 3103
+                },
+                "FacelessJacek_Hotspring.yarn": {
+                    "x": 4362,
+                    "y": 12
+                },
+                "HypolitaInTutorial.yarn": {
+                    "x": 4638,
+                    "y": 12
+                },
+                "ShahilHS.yarn": {
+                    "x": 2982,
+                    "y": 12
+                },
+                "DiaryServerSwitch.yarn": {
+                    "x": 3522,
+                    "y": 12
+                },
+                "HotspringGateServer.yarn": {
+                    "x": 822,
+                    "y": 12
+                },
+                "ElevatorSystemServer00A.yarn": {
+                    "x": 1969,
+                    "y": 358
+                },
+                "ElevatorSystemServer01.yarn": {
+                    "x": 832,
+                    "y": 358
+                },
+                "DoorGuardCharacter_Start.yarn": {
+                    "x": 1092,
+                    "y": 12
+                },
+                "GuardCharacterHybrid01_Start.yarn": {
+                    "x": 3802,
+                    "y": 12
+                },
+                "CommonMineThrall01.yarn": {
+                    "x": 1362,
+                    "y": 12
+                },
+                "NeumaticAutomaton_Intro.yarn": {
+                    "x": 402,
+                    "y": 358
+                },
+                "Matriarch_Intro.yarn": {
+                    "x": 4082,
+                    "y": 12
+                },
+                "HDecimus_Intro.yarn": {
+                    "x": 12,
+                    "y": 358
+                },
+                "SlaverHylic01.yarn": {
+                    "x": 5008,
+                    "y": 12
+                },
+                "MetaTerminalSwitch.yarn": {
+                    "x": 1354,
+                    "y": 358
+                },
+                "HotspringAlleyHSSide.yarn": {
+                    "x": 1632,
+                    "y": 12
+                },
+                "HotspringGateWrongside.yarn": {
+                    "x": 1902,
+                    "y": 12
+                },
+                "Narrator_Switch.yarn": {
+                    "x": 2172,
+                    "y": 12
+                },
+                "HotSpringsHouseNavHelp_Dialogue.yarn": {
+                    "x": 2645,
+                    "y": 398
+                },
+                "HumanGateNavHelpStartArea.yarn": {
+                    "x": 3252,
+                    "y": 12
+                },
+                "NavHelp_M1_E.yarn": {
+                    "x": 3012,
+                    "y": 733
+                },
+                "NavigationServerSwitch.yarn": {
+                    "x": 3705,
+                    "y": 358
+                },
+                "NavTerminalDownToMines_Dialogue.yarn": {
+                    "x": 3345,
+                    "y": 378
+                },
+                "NavTerminalUpToL1.yarn": {
+                    "x": 2995,
+                    "y": 388
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+title: WombKeeperStart
+position: -111,-622
+---
+<<if !has_npc_been_contacted("WombKeeper")>>
+    <<set_dialogue_cancel_enabled false>>
+    <<make_contact_with_npc "WombKeeper">>
+    <<set_scenario_started "InitialScenario">>
+    <<jump WombKeeperDialogue01>>
+<<else>>
+    <<jump WombKeeperStartAgain>>
+<<endif>>
+===
+
+title: WombKeeperStartAgain
+color: blue
+position: 151,-489
+---
+Womb Keeper: Yes, what is it?
+<<jump WombKeeperDialogue01A_QA>>
+===
+
+title: WombKeeperDialogue01
+position: -387,-450
+---
+<<make_contact_with_npc "WombKeeper">>
+<<trigger_aquire_journal_entry "MeetWombKeeper">>
+Womb Keeper: Good, you're awake... 
+Womb Keeper: Still stumbling around a bit, I see.
+Womb Keeper: How do you feel?
+-> Not good.
+    Womb Keeper: That's to be expected temporarily.
+    <<jump WombKeeperDialogue01_A1>>
+-> Fine.
+    Womb Keeper: Very good. You're recovering quite quickly.
+    <<jump WombKeeperDialogue01_A1>>
+===
+
+title: WombKeeperDialogue01_A1
+---
+<<set_dialogue_cancel_enabled true>>
+<<jump WombKeeperDialogue03A>>
+===
+
+title: WombKeeperDialogue02B
+position: -387,119
+---
+Womb Keeper: This is where I ply my gene bending trade. It's a pre-war human medical clinic. 
+Womb Keeper: These old human facilities are crude, but it was close by when I got to the site of the ambush.
+<<jump WombKeeperDialogue01A_QA>>
+===
+
+title: WombKeeperSaysBye
+---
+Womb Keeper: Go then, child. You are welcome to the supplies in this room.
+<<set_dialogue_cancel_enabled true>>
+-> And go where? I don't know these caverns.
+    <<jump AndWhereShouldIGo>>
+-> [leave](Leave)[/leave]
+===

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4664309206686969198
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 778286306292250701, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: creatureType
+      value: 
+      objectReference: {fileID: 11400000, guid: fd6459eabc40cb044809bce3b7988143, type: 2}
+    - target: {fileID: 778286306292250701, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: currentHealth
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157400458807743705, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e5d8d2461507e2747b13e9253dbe1a30, type: 2}
+    - target: {fileID: 6157400458807743705, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a508416190d3fe44eb99038b19027a29, type: 2}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7257342425039970300, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8277103965978131461, guid: 11af7372b28ead24195c9a866f69006e, type: 3}
+      propertyPath: m_Name
+      value: Floracoid01_Sighted_Fiery
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11af7372b28ead24195c9a866f69006e, type: 3}

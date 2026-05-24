@@ -1,0 +1,21 @@
+title: WombKeeperDialogue03A
+position: 769,36
+---
+Womb Keeper: You've had major modifications to your brain, your limbic system, and internal organs. Your long term memory may need time to return to full function.
+Womb Keeper: With a bit of rewiring, I was able to reconfigure your verbal reasoning centers to receive and emit [observe]telegraphic information[/observe].
+<<trigger_aquire_journal_entry "TelegraphicInformation">>
+Recovering Hippocampus: [observe]It's talking about the Quantum Telegraph, which is how it communicates over long distances and through a great deal of rock with members of its cohort.[/observe]
+<<jump WombKeeperDialogue03A_QA>>
+===
+
+title: WombKeeperDialogue03A_QA
+---
+-> Why did you do... [directive]all that[/directive]... to me?
+    Womb Keeper: I need your help. Despite my best efforts to save the others of your party after the ambush, you were the only survivor.
+    Womb Keeper: You almost died. I took measures I saw as necessary while saving you. I regret that I wasn't able to ask your consent.
+    Womb Keeper: I know it's a lot to ask, but I need you to reach [charactername]Talleyrand[/charactername] at the Ashpool Chapel.
+    <<trigger_aquire_journal_entry "WKMentionedConsulate">>
+    Womb Keeper: Before you leave this facility, use the terminal in the room across from this one.
+    Womb Keeper: It will help you remember vital information about your capabilities and personal attributes.
+    <<set_scenario_flag_value "InitialScenario" "TalkedToWombKeeperSufficiently" true>>
+===

@@ -1,0 +1,193 @@
+title: SlaverHylic01Interaction
+---
+<<if get_scenario_flag_value("GreaterMagniumMinesScenario", "PlayerIsHostileToMatriarchMines")>>
+    <<jump SlaverHylicRespondsToHostilePlayer>>
+<<elseif has_npc_been_contacted("SlaverHylic01")>>
+    Hylic Slaver: You again? What is it?
+<<else>>
+    <<set_dialogue_cancel_enabled false>>
+    Hylic Slaver: [shake]Halt![/shake] You are approaching a restricted mining area, domain of the Matriarch. State your purpose.
+    <<make_contact_with_npc "SlaverHylic01">>
+    <<set_scenario_started "MineRescueAlaanScenario">>
+<<endif>>
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "Slaver01GrantsEntryToMine")>>
+    Hylic Slaver: I've telegraphed ahead. You're free to enter the mine. Speak with the gatekeeper.
+    -> [leave]Leave[/leave]
+<<else>>
+    -> I'm here to rescue a Hybrid named Ala'an. Do you know him?
+        <<jump YouClaimToBeRescuingAlaan>>
+    // -> I'm here to relinquish my freedom and become a slave.
+    //     <<jump YouClaimedToBeSumbittingForThralldom>>
+    -> I need to talk to the leader of your operation, whoever she is.
+        <<jump SlaverThatDepends_Cont>>
+    -> I'm here to buy a slave, or, uh, thrall I mean.
+        <<jump DiscussPretendingToBeBuyingSlave>>
+<<endif>>
+===
+
+title: SlaverThatDepends_Cont
+---
+Hylic Slaver: Why are you here? Do you grow tired of tired of self-determination and wish to serve as thrall to our lord mother?
+<<jump SlaverThatDepends_Cont_QS>>
+===
+
+title: SlaverHylicRespondsToHostilePlayer
+---
+H. Decimus: [shake]Criminal![/shake] Get out!
+===
+
+title: SlaverThatDepends_Cont_QS
+---
+// -> Yes! I wish to be enslaved and to work in the mines of your master.
+//     <<jump YouClaimedToBeSumbittingForThralldom>>
+-> I'm here to rescue a Hybrid named Ala'an. Do you know him?
+    <<jump YouClaimToBeRescuingAlaan>>
+-> I'm here to buy a slave. I heard you have the best selection in Midsheol.
+    <<jump DiscussPretendingToBeBuyingSlave>>
+===
+
+title: DiscussPretendingToBeBuyingSlave
+---
+<<declare $neumat_balance = 0>>
+<<set $neumat_balance = get_neumat_balance()>>
+Hylic Slaver: Is that so? This is highly irregular for a human. We do not advertise to humans.
+Hylic Slaver: Fine, my master wouldn't have me turn away a customer. 
+Hylic Slaver: Just show me a Neumat balance of more than 500 PN. I have information on him to give you. 
+Inventory: ({$neumat_balance}/500 PN), [itemrequirement](Intel on Neumatic Agent{get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement]
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+    -> I have some valuable information pertaining to a certain [charactername]Neumatic Automaton[/charactername].
+        <<jump WouldTakeInformationAboutNeumatOuterHylic>>
+<<endif>>
+<<if $neumat_balance >= 500>>
+    -> Here, take a look. (Required = 500PN)
+        Hylic Slaver: Ok, I'll signal the gate keeper to let you through. [leave](Leave)[/leave]
+        <<set_dialogue_cancel_enabled true>>
+        <<set_scenario_flag_value "MineRescueAlaanScenario" "Slaver01GrantsEntryToMine" true>>
+        <<set_scenario_flag_value "MineRescueAlaanScenario" "ConvinceHylicWeAreBuyer" true>>
+<<else>>
+    -> I don't have that much. {$neumat_balance}/500 PN
+        Hylic Slaver: Ah, you're poor. Too bad. The Matriarch does need more information about the 'agent'.
+        <<set_scenario_flag_value "MineRescueAlaanScenario" "FailedToConvinceHylicsToSeeMatriarch" true>>
+        <<set_dialogue_cancel_enabled true>>
+        -> The agent?
+            <<jump SlaverMentionsTheAgent>>
+        -> Ok I'll keep that in mind. [leave](Leave)[/leave]
+<<endif>>
+===
+
+title: SlaverMentionsTheAgent
+---
+Hylic Slaver: Our lady Matriarch is nervous whenever the Neumatic Mind sticks its feelers down here.
+Hylic Slaver: That's all I'll say. I'd let you through if you did get some information about it.
+<<trigger_aquire_journal_entry "InformationForMatriarchToBarter">>
+===
+
+title: WouldTakeInformationAboutNeumatOuterHylic
+---
+Hylic Slaver: Ah, yes, the Matriarch is eager for information about that one.
+Hylic Slaver: I'll tell security to let you through. First see the foreman, [charactername]H. Decimus[/charactername].
+Hylic Slaver: He's a Hylic (like me). He's in the metal guard hut you'll see once you're inside.
+<<set_scenario_flag_value "MineRescueAlaanScenario" "Slaver01GrantsEntryToMine" true>>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "ConvinceHylicWeAreBuyer" true>>
+===
+
+// title: WishToSubmitToMatriarchForSlavery
+// ---
+// -> No, uh, I don't. I come at the request of The Diplomat, your fellow Hylic. I am only here for the Hybrid named Ala'an.
+//     <<jump YouClaimToBeRescuingAlaan>>
+// -> Exactly yes, I've come to submit to your master for thralldom. 
+//     <<jump YouClaimedToBeSumbittingForThralldom>>
+// ===
+
+title: YouClaimedToBeSumbittingForThralldom
+---
+Hylic Slaver: This is irregular. I would not stop you, however, if you indeed wish to be thrall to my master.
+-> Ok, then. What now? 
+Hylic Slaver: You'll have to talk to the supervisor. He'll likely grant you your wish, with our master's approval.
+-> And where are they?
+    Hylic Slaver: The mine of course, to the southwest. The one where you wish to work as a thrall.
+-> I'll head there.
+===
+
+title: YouClaimToBeRescuingAlaan
+---
+Hylic Slaver: Ala'an? One of the newcomers. You wish to 'rescue' him? 
+<<jump YouClaimToBeRescuingAlaan_QS2>>
+===
+
+title: YouClaimToBeRescuingAlaan_QS1
+---
+-> I'll buy his freedom.
+    <<jump DiscussPretendingToBeBuyingSlave>>
+-> Are you not also an outcast? You speak as though pledging yourself to your Matriarch changes that. [skillshow](Willpower {get_willpower()}/3)[/skillshow]
+    <<if get_willpower() < 3>>
+        Hylic Slaver: How dare you? Our Zyt is good and just. You will leave us.
+    <<else>>
+        <<jump SlaverHy01_Passed_Check_WP_01>>
+    <<endif>>
+-> But I do trust it. It seems to be trying to do right by all in Midsheol. 
+    Hylic Slaver: I'm sure it thinks that it is. I warn you, you do not understand our ways, and this 'Diplomat' courts trouble.
+    -> Still, I think I want to at least try to help him and Ala'an.
+        Hylic Slaver: I'm just a Kinschild. I do not decide what thralls may come or go.
+        Hylic Slaver: If you must, speak with the Supervisor. I cannot see how it would allow what you ask.
+-> [leave](Leave)[/leave]
+===
+
+title: YouClaimToBeRescuingAlaan_QS2
+---
+-> Ala'an is here against his will. He has people that care about him. He's not some lost tribal. [skillshow](Willpower {get_willpower()}/3)[/skillshow]
+    <<if get_willpower() < 3>>
+        Hylic Slaver: [failure](Failure)[/failure] I don't buy it. 
+        <<jump YouClaimToBeRescuingAlaan_QS2>>
+    <<else>>
+        <<jump SlaverHy01_Passed_Check_WP_02>>
+    <<endif>>
+-> [itemrequirement](Intelligence {get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement] I have some very valuable information to share with the Matriarch about a certain Automaton scout in the area.
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        <<jump WouldTakeInformationAboutNeumatOuterHylic>>
+    <<else>>
+        Hylic Slaver: [failure](Failure)[/failure] Sorry, but you don't have any useful intel.
+        Hylic Slaver: She does want tactical info on that Automaton. Come back if find anything out.
+        <<jump YouClaimToBeRescuingAlaan_QS2>>
+    <<endif>>>>
+-> I'm here to help the Diplomat Talleyrand of Ashpool. Ala'an is to represent the fallen tribes in a diplomatic delegation. <<once>>
+    Hylic Slaver: This Talleyrand you speak of is known to us. The Hylic who adopts no Psion benefactor. Our Matriarch warns us about that one.
+    Hylic Slaver: You should not trust it either. Am I to take it that you are in league with this traitor?
+    <<jump TalkingAboutTheDiplomat>>
+-> [leave](Leave)[/leave]
+===
+
+title: SlaverHy01_Passed_Check_WP_01
+---
+Hylic Slaver: You make sense, human, much as I find solace in this parapolity, I'll listen carefully to what you have to say.
+    -> Let me speak with your Matriarch. Let her make up her own mind.
+        Hylic Slaver: That seems to me acceptable. I will signal to the gatekeeper to expect and admit you.
+        <<set_scenario_flag_value "MineRescueAlaanScenario" "Slaver01GrantsEntryToMine" true>>
+    -> I would have you bring Ala'an here to work as do these two outside the gate. Then, if he would follow where I lead, him and I would leave.
+        Hylic Slaver: I cannot allow this.
+        <<set_dialogue_cancel_enabled true>>
+        -> Ok, but can we discuss something else?
+            <<jump SlaverThatDepends_Cont_QS>>
+        -> Ok. [leave](Leave)[/leave]
+    -> [leave](Leave)[/leave]
+===
+
+title: SlaverHy01_Passed_Check_WP_02
+---
+<<play_dialogue_beat_feedback "Success">>
+Hylic Slaver: [passed](Success)[/passed] Ok, so be it. I doubt you'll have any luck getting a thrall freed, but you seem sincere. I'll signal the gate guard to admit you.
+<<set_dialogue_cancel_enabled true>>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "Slaver01GrantsEntryToMine" true>>
+===
+
+title: TalkingAboutTheDiplomat
+---
+-> I don't know if he is or isn't a traitor. All I know is that he is an outcast from his people. And that your Matriarch is also. What of it?
+    Hylic Slaver: Whatever the case may be, I have been warned to be on guard if I suspect association with that particular Hylic.
+    <<set_scenario_flag_value "MineRescueAlaanScenario" "FailedToConvinceHylicsToSeeMatriarch" true>>
+    -> I wish to discuss something else.
+        Hylic Slaver: Yes, human. Waste more of my time. Make it quick.
+        <<jump SlaverThatDepends_Cont_QS>>
+    -> [leave](Leave)[/leave]
+-> Ok, I can see you won't give your permission. I'll be on my way. [leave](Leave)[/leave]
+===

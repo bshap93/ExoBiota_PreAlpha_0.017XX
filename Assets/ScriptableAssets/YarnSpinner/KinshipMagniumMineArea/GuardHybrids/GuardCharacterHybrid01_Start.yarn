@@ -1,0 +1,44 @@
+title: GuardCharacterHybrid01_Start
+---
+<<set_scenario_started "MineRescueAlaanScenario">>
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "Slaver01GrantsEntryToMine") == true>>
+    <<jump GuardCharacterHybrid01_Start_Followup>>
+<<elseif get_scenario_flag_value("MineRescueAlaanScenario", "Trespassing")>>
+    <<jump GuardCharacterHybrid01_Start_Trespassing>>
+<<elseif has_npc_been_contacted("GuardCharacterHybrid01")>>
+    <<jump GuardCharacterHybrid01_Start_Followup>>
+<<else>>
+    <<jump GuardCharacterHybrid01_Start_Initial>>
+<<endif>>
+===
+
+title: GuardCharacterHybrid01_Start_Initial
+---
+Thrall Guard: Human? State your business with the Matriarch's Mine.
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "Slaver01GrantsEntryToMine") == true>>
+    <<make_contact_with_npc "GuardCharacterHybrid01">>
+    <<jump GuardCharacterHybrid01_Start_Followup>>
+<<else>>
+    Thrall Guard: I have no order to allow you through. You can talk to Niv to the northwest. I don't have the authority to allow unauthorized guests in.
+    <<if get_neumat_balance() >= 250 && get_dexterity() >= 2>>
+        -> [success](Dexterity {get_dexterity()})[/success] Bribe Him (You subtly tilt your PIM so he can see your Neumat balance.)
+            Thrall Guard: [shake]What's that?[/shake] Niv giving you permission? (He jots down a record of the fake order from Niv).
+                <<remove_player_resources 0 250.0>>
+                <<jump GuardCharacterHybrid01_Start_Followup>>
+        -> Ok, then. [leave](Leave)[/leave]
+    <<endif>>
+<<endif>>
+===
+
+title: GuardCharacterHybrid01_Start_Followup
+---
+Thrall Guard: Yes, come on through. See that you make no trouble and proceed straight to the boss.
+<<open_door "ZytMaginumMineGate">>
+===
+
+
+title: GuardCharacterHybrid01_Start_Trespassing
+---
+Thrall Guard: Trespasser. Leave at once!
+<<open_door "ZytMaginumMineGate">>
+===

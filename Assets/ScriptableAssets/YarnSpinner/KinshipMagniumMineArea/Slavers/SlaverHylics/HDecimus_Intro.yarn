@@ -1,0 +1,207 @@
+title: HDecimus_Intro_01
+---
+<<if get_scenario_flag_value("GreaterMagniumMinesScenario", "PlayerIsHostileToMatriarchMines")>>
+    <<jump DecimusRespondsToHostilePlayer>>
+<<elseif has_npc_been_contacted("HylicHDecimus")>>
+    H. Decimus: Hello again, human.
+    <<jump HDecimus_Intro_02_QA>>
+<<else>>
+    <<set_scenario_started "MineRescueAlaanScenario">>
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "Trespassing") == false || get_scenario_flag_value("MineRescueAlaanScenario", "Slaver01GrantsEntryToMine") == true>>
+        H. Decimus: Come in, human. Be at ease.
+        <<set_dialogue_cancel_enabled false>>
+        <<make_contact_with_npc "HylicHDecimus">>
+        <<jump HDecimus_Intro_02>>
+    <<else>>
+        H. Decimus: Stop, you are not on my authorized list of visitors!
+        H. Decimus: Leave at once.
+    <<endif>>
+<<endif>>
+===
+
+title: HDecimus_Intro_02
+---
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "ConvinceHylicWeAreBuyer") == true>>
+    H. Decimus: My apprentice telegraphed ahead. So, you're interested in buying one of our thralls?
+    <<set_dialogue_cancel_enabled true>>
+    <<jump HDecimus_Intro_03_QA>>
+<<else>>
+    H. Decimus: Well, my people let you in here for a reason. How can I help you?
+    <<set_dialogue_cancel_enabled true>>
+    <<jump HDecimus_Intro_02_QA>>
+<<endif>>
+===
+
+
+title: HDecimus_Intro_02_QA
+---
+// -> I'd like to buy some of the Magnium you produce.
+-> [spill](Spill)[/spill] I'm here to rescue Ala'an. <<if (!visited("HDecimus_Intro_06D") && !visited("HDecimus_Intro_06C"))>>
+    <<jump HDecimus_Intro_02B>>
+-> [directive](Repeat)[/directive] I need to speak with your leader, this Matriarch. I will only talk to her. <<once if (!visited("HDecimus_Intro_06D") && !visited("HDecimus_Intro_06C"))>>
+    <<jump HDecimus_Intro_06A>>
+-> I had a question for you. <<if (!visited("HDecimus_Intro_07A") && !visited("HDecimus_Intro_04A"))>>
+    <<jump HDecimus_Intro_03_QA>> 
+-> [leave](Leave)[/leave]
+===
+
+title: HDecimus_Intro_02_QA_Alt01
+---
+// -> I'd like to buy some of the Magnium you produce.
+H. Decimus: [shake]You there![/shake] You're not authorized to be in here. State your purpose.
+===
+
+title: DecimusRespondsToHostilePlayer
+---
+H. Decimus: [shake]Criminal![/shake] Get out!
+===
+
+
+
+title: HDecimus_Intro_02B
+---
+H. Decimus: Well well [directive](approximates a tsk)[/directive]. May I ask why?
+-> [itemrequirement](Intelligence {get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement] I have some very valuable information to share with the Matriarch about a certain Automaton scout in the area.
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        <<jump HDecimus_Intro_06D>>
+    <<else>>
+        <<jump HDecimus_Intro_06E>>
+    <<endif>>
+-> [skillshow](Willpower {get_willpower()}/3)[/skillshow] I need to talk to the Matriarch about this directly.
+    <<if get_willpower() < 3>>
+        <<jump HDecimus_Intro_06A>>
+    <<else>>
+        <<jump HDecimus_Intro_06C>>
+    <<endif>>
+-> [directive](Spill)[/directive]Because the Hylic named Talleyrand asked me to inquire after its friend, and I'm here to try to peaceably achieve his freedom.
+    <<jump HDecimus_Intro_05A>>
+===
+
+title: HDecimus_Intro_03_QA
+---
+-> Yes, I am interested in buying one slave in particular. You're the one to speak to? <<if (!visited("HDecimus_Intro_06D") && !visited("HDecimus_Intro_06C"))>>
+    <<jump HDecimus_Intro_04A>>
+-> I'd like to know more about your operation, if you're willing to discuss it. <<once>>
+    <<jump HDecimus_Intro_07A>>
+-> I'd like to know more about the Matriarch. I understand she makes decisions around here. <<once if (!visited("HDecimus_Intro_06D") && !visited("HDecimus_Intro_06C"))>>
+    <<jump HDecimus_Intro_04B>>
+-> [leave](Leave)[/leave] <<if (!visited("HDecimus_Intro_06D") && !visited("HDecimus_Intro_06C"))>>
+===
+
+title: HDecimus_Intro_04A
+---
+H. Decimus: I am the one you're to talk to for now. In particular, you say? That is curious.
+-> I want to buy the Hybrid by the name of Ala'an.
+<<jump HDecimus_Intro_05A>>
+===
+
+title: HDecimus_Intro_04B
+---
+H. Decimus: She is our provider. She oversees the whole cohort. We Hylics show our gratitude with our service.
+H. Decimus: For a lot of us Hylics that have been outcast, serving a Psion noble feels like being home.
+H. Decimus: We trust her with our lives and she trusts us to do her will. You'd be wise to show her respect.
+<<jump HDecimus_Intro_03_QA>>
+===
+
+title: HDecimus_Intro_05A
+---
+H. Decimus: We don't usually deal with humans, and certainly not humans buying Hybrid slaves.
+H. Decimus: I safeguard the well-being of our Matriarch, you understand. I say who gets an audience.
+H. Decimus: You must tell me, human, is it a slave you come to purchase? Why do you want to see the Matriarch?
+<<jump HDecimus_Intro_05A_QA>>
+===
+
+title: HDecimus_Intro_05A_QA
+---
+-> [spill](Spill)[/spill] I told you... I wish to buy a particular slave, Ala'an. I'll pay, and pay my respects to your matriarch.
+    <<if get_neumat_balance() >= 1000>>
+        <<jump HDecimus_Intro_05B>>
+    <<else>>
+        <<jump HDecimus_Intro_05D>>
+    <<endif>>
+-> [withhold](Withhold)[/withhold] I can only say I need to see her directly.
+    <<jump HDecimus_Intro_06A>>
+===
+
+title: HDecimus_Intro_05B
+---
+H. Decimus: Ok. Yes, Ala'an, you say. He is one of our newest thralls. He's been nothing but trouble. 
+H. Decimus: Doesn't get along with the other Hybrids. Doesn't follow orders. This is common with ones like him, I'm afraid.
+H. Decimus: The Matriarch has him in lockup. She means to have him housebroken, to serve her directly. An honor befitting a Hylic.
+<<jump HDecimus_Intro_05C>>
+===
+
+title: HDecimus_Intro_05C
+---
+H. Decimus: I'd sell him to you for cheap but the Matriarch has some other plan for him.
+H. Decimus: We treat our thralls well here. They like to work. The good ones know they have no other place, but not Ala'an.
+H. Decimus: I have a feeling you're serious about leaving with him, and I say good riddance. Go see the Matriarch. Be respectful.
+H. Decimus: I don't know what she'll say but I run a tight ship, and I hope you succeed.
+<<unlock_door "MainL2MineFacingBackroomDoor">>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "ConvincedDecimusToOpenBackroomsGate" true>>
+// -> You really think they're better off enslaved here? 
+-> [leave](Leave)[/leave]
+===
+
+title: HDecimus_Intro_05D
+---
+H. Decimus: [failure](Neumats {get_neumat_balance()}/1000)[/failure]As much as I would love to be rid of that one, you've not the money to buy him.
+H. Decimus: The Matriarch has her enemies within and without, it seems. Perhaps if you had [directive]Intelligence[/directive] on one of her enemies, she'd accept it as payment.
+-> [itemrequirement](Intel on the Neumatic Agent {get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement] I have some very valuable information to share with the Matriarch about a certain Automaton scout in the area.
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        <<jump HDecimus_Intro_06D>>
+    <<else>>
+        <<jump HDecimus_Intro_06E>>
+    <<endif>>
+-> Ok, I'll be going. [leave](Leave)[/leave]
+===
+
+
+title: HDecimus_Intro_06A
+---
+H. Decimus: I can't allow you an audience without knowing more. Why do you wish to see the Matriarch?
+<<jump HDecimus_Intro_02_QA>>
+===
+
+title: HDecimus_Intro_06B
+---
+H. Decimus: I see. I do not deem an audience with the Matriarch to be necessary at this time.
+-> I had a different question.
+    <<jump HDecimus_Intro_02_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: HDecimus_Intro_06E
+---
+H. Decimus: [failure](Failed)[/failure] I see. Though you do seem to know of this agent, your intel is worthless.
+H. Decimus: If you do learn more about what it's doing in our territory or anything that might give the Matriarch a tactical advantage, I'll be happy to arrange a conference.
+-> I had a different question.
+    <<jump HDecimus_Intro_02_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: HDecimus_Intro_06C
+---
+<<play_dialogue_beat_feedback "Success">>
+H. Decimus: [passed](Success)[/passed] I suppose I can let you talk to the Matriarch about this, though she won't just give you Ala'an.
+<<unlock_door "MainL2MineFacingBackroomDoor">>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "ConvincedDecimusToOpenBackroomsGate" true>>
+H. Decimus: Ok, I unlocked the big door to the west. Go on through.
+===
+
+title: HDecimus_Intro_06D
+---
+<<play_dialogue_beat_feedback "Success">>
+H. Decimus: [passed](Success)[/passed] Yes, of course. You came to pay with information, that is fine by me. Irregular, but fine.
+<<unlock_door "MainL2MineFacingBackroomDoor">>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "ConvincedDecimusToOpenBackroomsGate" true>>
+H. Decimus: Ok, I unlocked the big door to the west. Go on through.
+===
+
+title: HDecimus_Intro_07A
+---
+H. Decimus: We are a small mining collective. The Matriarch is our leader, and she keeps all of us fed and healthy. 
+H. Decimus: We provide for our Hybrid population and in return they provide non-voluntary labor. 
+H. Decimus: Most of them are grateful for what they have and have no other home.
+<<jump HDecimus_Intro_02_QA>>
+===

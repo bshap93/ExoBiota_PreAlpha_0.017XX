@@ -1,0 +1,344 @@
+title: NeumaticAutomaton_Intro_Start
+position: -1299,-1888
+---
+<<if has_npc_been_contacted("NeumaticAgent01")>>
+    {$nameToUse}: What now, human?
+    <<jump NeumaticAutomaton_Intro_Start_P1_QAA>>
+<<else>>
+    <<set_dialogue_cancel_enabled false>>
+    <<declare $nameToUse = "Mysterious Automaton">>
+    {$nameToUse}: [shake]That's close enough[/shake], human. 
+    <<make_contact_with_npc "NeumaticAgent01">>
+    <<set_scenario_started "MineRescueAlaanScenario">>
+    -> [directive](Stay silent but move no closer)[/directive]
+        <<jump NeumaticAutomaton_Intro_Start_P1A>>
+<<endif>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P1A
+position: 1016,-452
+---
+{$nameToUse}: Do not attempt subterfuge. 
+{$nameToUse}: Why have you come here? Were you told I was here, and if so, by whom? 
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "MatriarchToldUsAboutAutomaton")>>
+    -> [directive](Lie)[/directive] I have nothing to hide, and I wasn't told about you. I had no idea you were here.
+        <<jump NeumaticAutomaton_Intro_Start_P1B>>
+    -> I was told you were here. I know all about you and your being here...
+        <<jump IncredulousAutomatonAfterLie>>
+<<else>>
+    -> I have nothing to hide, and I wasn't told about you. I had no idea you were here.
+        {$nameToUse}: [shake]You do now[/shake]. Do not lie. I can read your biometrics from here. I will know.
+        {$nameToUse}: You do seem to be telling the truth about having no previous notion of my whereabouts.
+        {$nameToUse}: I ask, then that you not reveal my location to anyone.
+        <<jump NeumaticAutomaton_Intro_Start_P2>>
+    -> [directive](Lie)[/directive] I was told you were here. I know all about you and your being here...
+        <<jump IncredulousAutomatonAfterLie>>
+<<endif>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P1_QAA
+---
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "MatriarchToldUsAboutAutomaton")>>
+    -> About the Matriarch of the mines...
+        <<jump NeumaticAutomaton_Intro_Start_P1F>>
+<<endif>>
+-> You could help me get into the mine north of here to save a certain Hybrid?
+    <<jump YouCouldTheoreticallyHelp>>
+-> I had a question about you.
+    {$nameToUse}: Fine...
+    <<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+-> [leave]Leave[/leave]
+===
+
+title: NeumaticAutomaton_Intro_Start_P1_QAB
+---
+-> [skillshow](Willpower {get_willpower()}/2)[/skillshow] [directive](Fish for Intel)[/directive] Why scout out the Matriarch and her operation? <<if !visited("NeumaticAutomaton_Intro_Start_P1_QAB_A1")>>
+    <<if get_willpower() < 2>>
+        N.A. Huego: [failed](Failure)[/failed] Definitely not going to get into that with you...
+        <<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+    <<else>>
+        <<jump NeumaticAutomaton_Intro_Start_P1_QAB_A1>>
+    <<endif>>
+-> Are you a polygraph? <<once>>
+    {$nameToUse}: No, I am not a polygraph or any other human machine, but I have keen biometric sensing abilities. Do not worry.
+    {$nameToUse}: I respect the mental privacy of sapient beings as soon as I can be sure they are not here to kill me.
+    <<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+-> That's an interesting name. Is it a human name? <<once>>
+    {$nameToUse}: You could say that it's... human-adjacent. 
+    <<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+-> There was something else.
+    <<jump NeumaticAutomaton_Intro_Start_P1_QAA>>
+-> [leave]Leave[/leave]
+===
+
+title: NeumaticAutomaton_Intro_Start_P1_QAB_A1
+---
+N.A. Huego: [passed](Success)[/passed] If you must know, I'm assembling a team to assault the illegal mining colony to the North.
+N.A. Huego: It has nothing to do with you. Just stay out of our way when my team arrives. Do not repeat this to anyone, or you [shake]will[/shake] become collateral damage.
+<<play_dialogue_beat_feedback "Success">>
+<<set_scenario_flag_value "MineRescueAlaanScenario" "GotIntelligenceOnNeumaticAutomaton" true>>
+<<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P1B
+position: -548,-119
+---
+{$nameToUse}: [failure](Failure)[/failure] Untruth, human. You won't be able to lie to me. Especially while you do not yet know how to shield your mind.
+{$nameToUse}: Tell me the truth now. [directive](Threat) This rail-cannon is not for show.[/directive] Who told you I was here?
+-> [spill](Spill)[/spill]The Matriarch of the mines told me you were here.
+    <<jump NeumaticAutomaton_Intro_Start_P1E>>
+-> [skillshow](Willpower {get_willpower()}/3)[/skillshow] The Matriarch. But I am here to help you. I am no threat to you. [directive]You resolve to actually help[/directive].
+    <<if get_willpower() < 3>>
+        <<jump NeumaticAutomaton_Intro_Start_P1C>>
+    <<else>>
+        <<jump NeumaticAutomaton_Intro_Start_P1D>>
+    <<endif>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P1C
+position: -1284,-691
+---
+{$nameToUse}: You will tell me [shake]now![/shake] [directive](The massive rail-cannon powers up in readiness)[/directive]
+-> The Matriarch of the mines told me you were here.
+    <<jump NeumaticAutomaton_Intro_Start_P1E>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P1D
+position: -601,251
+---
+{$nameToUse}: I Thank you for telling me this. I suppose the cards are now all on the table. She knows about me and the raid.
+{$nameToUse}: This is not ideal. I would not have involved you, a bumbling human, but you're part of this now.
+{$nameToUse}: If Ala'an is to survive the coming violence, we must act before she has time to further fortify her position.
+{$nameToUse}: You wouldn't survive if you tried to go yourself. And I must not go solo. I will inform my colleagues and prepare for the raid.
+{$nameToUse}: I believe we have a chance of extracting your man, Ala'an. Like I said, it's not that high, but I instruct tell my team to extract him if possible.
+{$nameToUse}: You should flee the area. It's about to become very dangerous to remain.
+-> I will leave. I'm no soldier. How will I know if Ala'an is safe?
+{$nameToUse}: I'll send him up to the chapel, and telegraph ahead. He'll be safe there.
+===
+
+title: NeumaticAutomaton_Intro_Start_P1E
+position: -1480,-158
+---
+{$nameToUse}: Why? What does she know?
+-> She said she knew you were here. To be careful if I came this way.
+    <<jump NeumaticAutomaton_Intro_Start_P2C>>
+-> She said she knew you were gathering intelligence, based out of your fortified position.
+    <<jump NeumaticAutomaton_Intro_Start_P2D>>
+===
+
+title:  NeumaticAutomaton_Intro_Start_P1F
+position: -1480,-158
+---
+{$nameToUse}: Yes? What does she know?
+-> [withold](Withhold)[/withhold]She said she knew you were here. To be careful if I came this way.
+    <<jump NeumaticAutomaton_Intro_Start_P2C>>
+-> [spill](Spill)[/spill]She said she knew you were gathering intelligence, based out of your fortified position, and that you're planning a raid.
+    <<jump NeumaticAutomaton_Intro_Start_P2D>>
+===
+
+
+title: NeumaticAutomaton_Intro_Start_P2C
+position: -538,-669
+---
+{$nameToUse}: That seems uncharacteristically helpful of her. And how did you come to be speaking with her in the first place?
+-> [spill](Spill)[/spill] I was trying to rescue a Hybrid from her mine. 
+    {$nameToUse}: And since when do humans care about enslaved Hybrids? You do know you're not one of them, right?
+    {$nameToUse}: You have been modified but you are still human. Hybrids must be born hybrids, in case you were unsure.
+    -> [skillshow](Willpower {get_willpower()}/3)[/skillshow]I do care about the Hybrids. Please, help me get my friend out of there.
+        <<if get_willpower() < 3>>
+            <<jump NeumaticAutomaton_Intro_Start_P3A>>
+        <<else>>
+            <<jump NeumaticAutomaton_Intro_Start_P3B>>
+        <<endif>>
+
+-> [withold](Withold)[/withhold] Just wanted to meet her. I knew her sister.
+    {$nameToUse}: Ok, sure. You're just a human who is friendly with the Psion clans in the area. [directive](You think you detect sarcasm in this thought)[/directive]
+    -> [leave]Try to Leave[/leave]
+===
+
+title: NeumaticAutomaton_Intro_Start_P2D
+position: -919,655
+---
+{$nameToUse}: Did she say how she knew this?
+===
+
+title: NeumaticAutomaton_Intro_Start_P3A
+position: 482,647
+---
+{$nameToUse}: Ok, I'm sorry, I was wrong to question your intentions regarding the Hybrid. Ok, if I can help, I will.
+{$nameToUse}: I have orders, however. You failed to rescue the Hybrid by talking to the Matriarch, but your intentions are noble. I sense that much.
+{$nameToUse}: I shouldn't tell you this but I am here gathering intelligence to prepare for a raid on their operation by myself and others like me.
+<<set_scenario_flag_value "MineRescueAlaanScenario" "GotIntelligenceOnNeumaticAutomaton" true>>
+{$nameToUse}: Most likely, there will be no survivors. If we're to get your guy out, we'll have to do it off the books.
+-> I understand. You mean to go in prior to this raid?
+{$nameToUse}: If that is really what you want. I've been feeling like this is wrong, what we're doing. Saving your guy might help.
+-> [directive](Confirm this plan of action)[/directive]Let's fucking do it.
+-> [directive](Change your mind)[/directive]Shit... I can't. It's a trap. The Matriarch is ready for you. They have a weapon to permanently sever your quantum telegraph lanes.
+===
+
+title: NeumaticAutomaton_Intro_Start_P3B
+position: -145,-355
+---
+Mysterious Hybrid: You're lying. 
+===
+
+
+title: IncredulousAutomatonAfterLie
+position: 599,-84
+---
+{$nameToUse}: [failure](Failed)[/failure] Untruth, human. You did not.
+{$nameToUse}: You lie, but for what? No reason to that I can see. 
+<<jump NeumaticAutomaton_Intro_Start_P2>>
+===
+
+title: NeumaticAutomaton_Intro_Start_P2
+position: 798,120
+---  
+-> You're a robot? <<once>>
+    <<jump YoureARobotNeumaticAutomaton>>
+-> Hold up... you're an abstraction? So you're a thinking individual. But it's not you doing the thinking but a part of the Neumatic hive mind? <<once if visited("YoureARobotNeumaticAutomaton")>>
+    <<jump YoureARobotNeumaticAutomaton_02>>
+-> That sounds like a... complicated way to be. <<once if visited("YoureARobotNeumaticAutomaton_02")>>
+    <<jump YoureARobotNeumaticAutomaton_03>>
+-> So I can just leave. You're not going to... fire your cannon there? [directive](Take a step back)[/directive] <<once>>
+    {$nameToUse}: Hold on. Just a few things first...
+    <<jump NeumaticAutomaton_Intro_Start_P2>>
+-> [proceed](Proceed)[/proceed] I won't reveal anything.
+    {$nameToUse}: I already know who you are, human, no introduction on your part is necessary.
+    <<jump CivilizedConversationWithNeumaticAndroid>>
+===
+
+title: YoureARobotNeumaticAutomaton
+---
+{$nameToUse}: I am not a robot, though this shell is not organic, obviously.
+{$nameToUse}: I am a specific amalgam of thought and intention, a small abstraction on a massive pool of thought.
+{$nameToUse}: I am limited and empowered by my abstracted individual self. My selfhood was prepared by the greater Neumatic Mind.
+<<jump NeumaticAutomaton_Intro_Start_P2>>
+===
+
+title: YoureARobotNeumaticAutomaton_02
+---
+{$nameToUse}: We are all abstractions, human. You just happen to map one to one onto a single body.
+{$nameToUse}: I am an individual in mind, but not in body. The actual wetware computing my complex individual state moment-to-moment, is handled by, on average, eight to ten different organisms.
+{$nameToUse}: Cores, as humans call them, self-organizing and self-networking, over a complex web of quantum telegraphic data lanes.
+<<jump NeumaticAutomaton_Intro_Start_P2>>
+===
+
+title: YoureARobotNeumaticAutomaton_03
+---
+{$nameToUse}: Not so much, human. I'm just... me. All complex beings are comprised of multitudes. 
+{$nameToUse}: Selfhood is a useful illusion.
+<<jump NeumaticAutomaton_Intro_Start_P2>>
+===
+
+
+title: CivilizedConversationWithNeumaticAndroid
+position: 1081,-120
+---
+<<set $nameToUse = "N.A. Heugonine">>
+{$nameToUse}: You may call me {$nameToUse}.
+Recovering Hippocampus: [observe]N. stands for Neumatic Agent or Neumatic Automaton. You can't remember which.[/observe]
+<<jump CivilizedConversationWithNeumaticAndroid_01_QA>>
+===
+
+title: CivilizedConversationWithNeumaticAndroid_01_QA
+position: -1864,-1478
+---
+-> [proceed](Proceed)[/proceed] Ok, now what?
+    <<jump CivilizedConversationWithNeumaticAndroid_02>>
+===
+
+title: CivilizedConversationWithNeumaticAndroid_02
+position: 386,-401
+---
+{$nameToUse}: You may carry on doing whatever you were doing when we met, [shake]IF[/shake] you do as I say.
+{$nameToUse}: I ask that you do not mention my presence here ever mention me to anyone. *Especially* not anyone at the illegal mining operation to the south.
+{$nameToUse}: [shake]I will know[/shake] if you do. That won't be good for you, understand?
+<<jump CivilizedConversationWithNeumaticAndroid_02_QA>>
+===
+
+title: CivilizedConversationWithNeumaticAndroid_02_QA
+position: -61,407
+---
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    -> Ok I understand. I'll be going. [leave]Leave[/leave]
+        {$nameToUse}: Remember to tell no one I am here.
+        <<set_dialogue_cancel_enabled true>>
+<<else>>
+    -> Ok I understand. I'll be going. [leave]Leave[/leave]
+        {$nameToUse}: Remember to heed me. I ask little.
+        <<set_dialogue_cancel_enabled true>>
+    -> I actually had a question about you.
+        {$nameToUse}: Fine...
+        <<jump NeumaticAutomaton_Intro_Start_P1_QAB>>
+    -> Actually, you could help me get into the mine north of here, right?
+        <<jump YouCouldTheoreticallyHelp>>
+<<endif>>
+===
+
+title: YouCouldTheoreticallyHelp
+---
+{$nameToUse}: I could. [fade]Obviously[/fade]. Why should I help you and risk irritating the Psion they call Matriarch?
+-> I want there to be peace. My humans and your Kinship will destroy each other, but I'm trying to prevent that.
+{$nameToUse}: I too wish for peace with humans. You wish to free the Hybrid Ala'an, no? I know all about him from my surveillance.
+-> Then you also know I am working with the Hylic Talleyrand to assemble a delegation. We need Ala'an. He is vital to us.
+{$nameToUse}: Yes I see that this Hylic has roped you into his attempts at diplomacy. Such delegations have always failed in the past, however.
+-> ([skillshow]Willpower {get_willpower()}/3[/skillshow] or [skillshow]Intel[/skillshow]) Please, there must be something you can do. Our people have nothing to gain by war.
+<<set_dialogue_cancel_enabled true>>
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "FailedToConvinceHylicsToSeeMatriarch") || get_willpower() >= 3>>
+        Empathy: [remembered](This will be remembered)[/remembered]
+        {$nameToUse}: I want to help you save your friend, Ala'an. This is what I can do for you. Unfortunately it's this and only this.
+        {$nameToUse}: I can knock out their [coulddefine]security grid[/coulddefine] for a short time, but it'll only work once. 
+        {$nameToUse}: I'll have some explaining to do when my team finds out.
+        {$nameToUse}: Is the thrill of making an actual individual decision making me impulsive? Probably yes. And yet,
+        {$nameToUse}: That's my problem though. I will bear any consequences for this choice with my team and the Mind itself.
+
+        <<jump CivilizedConversationWithNeumaticAndroid_03Alt>>
+    <<elseif get_scenario_flag_value("MineRescueAlaanScenario", "FailedToConvinceHylicsToSeeMatriarch")>>
+        {$nameToUse}: [failure](Willpower Fail)[/failure] I cannot offer you a full security blackout. It is a last resort for me to intervene.
+        {$nameToUse}: I'll take you across the ravine to the road that leads there, but you will have to fight your way in.
+        Hint: [observe](You can come back when your Willpower equals 3 or go without the support of {$nameToUse})[/observe]
+        {$nameToUse}: Try diplomacy or go in without the security blackout. Which do you choose? 
+        -> Yes, take me across the ravine. [proceed](Proceed)[/proceed]
+            <<trigger_fade_out>>
+            <<wait  2>>
+            <<trigger_transport_player_to_spawn "ScrapVillageMine" "KinshipMagniumMine">>
+            <<trigger_fade_in>>
+            <<wait  1>>
+        -> I had something else I wanted to try first. [leave]Leave[/leave]
+    <<else>>
+        {$nameToUse}: [failure](Intel Fail)[/failure] You should first try to gain entry through normal means. If that fails, as I suspect it will, we shall figure something else out.
+        <<trigger_aquire_journal_entry "NeumatUrgeUsTryPeacefulEntry">>
+        {$nameToUse}: We must try to complete your task without my assistance. I must not intervene unless necessary. 
+        {$nameToUse}: This is our way. The way of the Neumatic Hive Mind which I embody. We take decisive action once doing so is warranted, I assure you.
+        {$nameToUse}: Speak with those at the mine to the south. 
+        {$nameToUse}: Try to speak with the [charactername]Matriarch[/charactername], but be careful around her, and her ilk.
+        {$nameToUse}: Merely gather whatever whatever you can by careful observation. The more I know the more likely [charactername]Ala'an[/charactername] will survive this.
+    <<endif>>
+===
+
+title: CivilizedConversationWithNeumaticAndroid_03Alt
+position: -335,762
+---
+{$nameToUse}: See those ruins across the ravine? Past them is a tunnel. That will be the least-guarded entrance, unguarded if you're lucky.
+{$nameToUse}: I can get you over there, and then knock out their security grid remotely. 
+{$nameToUse}: With their security infrastructure down, you should only have to face one or two guards if you approach from the south.
+{$nameToUse}: He'll almost certainly be in the store-room to the right of the intersection of hallways.
+{$nameToUse}: If you approach the facility from the You'll need to quickly get in and out, and meet me back here. 
+<<trigger_aquire_journal_entry "NeumaticAutomatonHelpsFree">>
+{$nameToUse}: Ok, I can take across now if you're ready.
+-> Yes, take me across the ravine. [proceed](Proceed)[/proceed]
+    <<trigger_fade_out>>
+    <<wait  2>>
+    <<trigger_transport_player_to_spawn "ScrapVillageMine" "KinshipMagniumMine">>
+    <<trigger_fade_in>>
+    <<wait  1>>
+    <<set_scenario_flag_value "MineRescueAlaanScenario" "MineFacilitySecurityCompromised" true>>
+-> I had something else I wanted to try first. [leave]Leave[/leave]
+===
+
+title: NeumaticAutomaton_Intro_Start_PA
+position: 443,257
+---  
+{$nameToUse}: Remember, tell no one I am here. [leave]Leave[/leave]
+===

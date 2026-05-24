@@ -1,0 +1,6 @@
+title: DoorGuardCharacter01_Intro
+---
+Door Guard: Go on through...
+<<make_contact_with_npc "DoorGuardCharacter01">>
+<<open_door "BackroomsDoorToMatriarch">>
+===

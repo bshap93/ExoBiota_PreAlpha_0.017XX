@@ -1,0 +1,21 @@
+title: AlaanOfAshpool_Start01
+---
+<<make_contact_with_npc "AlaanOfAshpool">>
+Ala'an: Human? What is happening?
+// this might technically be untrue but we'll assume this was checked at some point
+-> I'm here on behalf of Talleyrand. You are getting out of here.
+Ala'an: Ah, I should have known. Well, I'm grateful, but let's not celebrate just yet.
+Ala'an: What is your plan? 
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "MineFacilitySecurityCompromised")>>
+    -> There is a security blackout preventing anyone triggering a lockdown. The guards are locked in the Matriarch's creche room.
+        Ala'an: Yeah, I gathered as much. Takes some advanced tech to accomplish a security blackout that locks all the staff in one room.
+        Ala'an: Working with Kinship, eh? Some new human tech? Know what, doesn't matter. Let's get out of here.
+        <<jump AlaanLetsGetOut_01>>
+<<elseif get_scenario_flag_value("MineRescueAlaanScenario", "MineFacilitySecurityCompromised")>>
+<<endif>>
+===
+
+title: AlaanLetsGetOut_01
+---
+-> You should get to the tunnel to the south once I open the door.
+===

@@ -1,0 +1,57 @@
+title: HumanGateNavHelpStartArea
+---
+Navigation Terminal: How can I assist you, traveller?
+<<trigger_aquire_journal_entry "IntroNavigationTerminals">>
+<<jump HumanGateNavHelpStartArea_QA>>
+===
+
+title: HumanGateNavHelpStartArea_QA
+---
+-> What is this?
+    Navigation Terminal: You are standing at the northern gate of human [coulddefine]Restoration Corps[/coulddefine] territory in Midsheol.
+    Navigation Terminal: To the North is the Midsheol demilitarized zone and beyond, the Kinship Federation of Midsheol.
+    <<jump HumanGateNavHelpStartArea_QA>>
+-> Can I get through to the south? I remember now... everyone that matters to me are through that gate.
+    Navigation Terminal: This gate is impassable. Estimated time: Indefinite, no specific time given.
+    <<jump HumanGateNavHelpStartArea_QA>>
+-> [leave](Leave)[/leave]
+===
+
+
+title: GateLeadingToTribalTerritoriy
+---
+Navigation Terminal: This way leads to [coulddefine]Nictium[/coulddefine] tribal territory. Access currently restricted due to violence in the area.
+===
+
+title: MagniumMineNavHelp
+---
+Navigation Terminal: What is your bearing?
+-> West
+    Navigation Terminal: Supervisor's Hut, and beyond: The Matriarch's Rooms
+    <<jump MagniumMineNavHelp>>
+-> North
+    Navigation Terminal: To the Northwest, a tunnel to the abandoned town.
+    <<jump MagniumMineNavHelp>>
+-> East
+    Navigation Terminal: The Greater Magnium mines complex, transport to Ashpool Springs.
+    <<jump MagniumMineNavHelp>>
+-> [leave](Leave)[/leave]
+===
+
+title: IntersectionOfBackroomsHallwaysNavHelp
+---
+Navigation Terminal: What is your bearing?
+-> West
+    Navigation Terminal: Store-rooms and prisoner lock-up
+    <<jump IntersectionOfBackroomsHallwaysNavHelp>>
+-> East
+    Navigation Terminal: Matriarch Mines work tunnels, Supervisor's Hut
+    <<jump IntersectionOfBackroomsHallwaysNavHelp>>
+-> North
+    Navigation Terminal: Mine Complex Exit and tunnel passage to abandoned village.
+    <<jump IntersectionOfBackroomsHallwaysNavHelp>>
+-> South
+    Navigation Terminal: Matriarch's Room Lair
+    <<jump IntersectionOfBackroomsHallwaysNavHelp>>
+-> [leave](Leave)[/leave]
+===

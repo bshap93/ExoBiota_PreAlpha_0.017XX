@@ -1,0 +1,50 @@
+title: NavHelp_TeeGap_Start
+---
+Navigation Server: What is your bearing?
+<<trigger_aquire_journal_entry "IntroNavigationTerminals">>
+-> South-West
+    <<jump NavHelp_TeeGap_SouthWest>>
+-> North
+    <<jump NavHelp_TeeGap_North>>
+-> East
+    <<jump NavHelp_C1_BH_East>>
+-> Save my Game
+    <<jump SaveMyGameAtNavHolo>>
+-> [leave](Leave)[/leave]
+=== 
+
+title: NavHelp_TeeGap_North
+---
+Navigation Server: [interactable]Elevator Terminus[/interactable], and beyond, unnamed abandoned Hybrid village
+===
+
+title: NavHelp_TeeGap_SouthWest
+---
+Navigation Server: Access to the [location]Matriarch's Mine Facility[/location]
+===
+
+title: NavHelp_TeeGap_East
+---
+Navigation Server: Abandoned Mine Tunnels, Caverns
+===
+
+title: NavHelp_Extended_Mines_Gate
+---
+Navigation Server: What is your bearing?
+-> East
+    <<jump NavHelp_Extended_Mines_Gate_East>>
+-> West
+    <<jump NavHelp_Extended_Mines_Gate_West>>
+-> [leave](Leave)[/leave]
+=== 
+
+title: NavHelp_Extended_Mines_Gate_East
+---
+Navigation Server: Extended Abandoned Mines and Wilderness.
+===
+
+title: NavHelp_Extended_Mines_Gate_West
+---
+Navigation Server: Matriarch Magnium Mine (3M) and Access Elevator. 
+===
+

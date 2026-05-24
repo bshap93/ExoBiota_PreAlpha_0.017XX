@@ -1,0 +1,100 @@
+title: OutcastKinMotileIntro
+position: -30,-215
+---
+<<if get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed") && !(get_scenario_flag_value("MineRescueAlaanScenario", "TurnedInQuestToTalleyrand"))>>
+    {$nameOfDiplomat}: Ah, I cannot thank you enough. You have done me a kindness I will never forget.
+    {$nameOfDiplomat}: I'm starting to see I can count on you. That's good. We will need to face greater challenges soon.
+    {$nameOfDiplomat}: But, for now, have a rest here where it's safe!
+    <<make_contact_with_npc "OutcastKinMotile">>
+    <<award_xp_to_player 30>>
+    <<set_scenario_flag_value "MineRescueAlaanScenario" "TurnedInQuestToTalleyrand" true>>
+    <<jump QuestionsForTheOutcastMotile_QA>>
+<<elseif has_npc_been_contacted("OutcastKinMotile")>>
+    {$nameOfDiplomat}: Welcome back, friend. How can I be of assistance.
+    <<jump QuestionsForTheOutcastMotile_QA>>
+<<else>>
+    <<declare $nameOfDiplomat = "Unknown">>
+    <<set_dialogue_cancel_enabled false>>
+    {$nameOfDiplomat}: Greetings, human friend.
+    {$nameOfDiplomat}: I had hoped you'd find your way here.
+    <<make_contact_with_npc "OutcastKinMotile">>
+    {$nameOfDiplomat}: Please make yourself comfortable.
+    {$nameOfDiplomat}: So long as you keep the peace, you may rest here as long as you like.
+    
+    {$nameOfDiplomat}: You can call me [charactername]Talleyrand[/charactername].
+    <<set $nameOfDiplomat = "Talleyrand">>
+    {$nameOfDiplomat}: I had another name but it was stripped of it when I was made an outcast.
+    {$nameOfDiplomat}: Some call me the [charactername]Diplomat[/charactername], though I'm not an official diplomat.
+    {$nameOfDiplomat}: I serve that role nonetheless, here in the unincorporated zone between official borders.
+    <<trigger_aquire_journal_entry "IntroToTalleyrand">>
+    <<jump TalleyrandExplainsHisViewpoint>>
+<<endif>>
+===
+
+title: QuestionsForTheOutcastMotileZinnia
+---
+Talleyrand: Tis true? She finally finished the primer serum? Yes, friend, I can help you once you have the materials. My modest equipment is yours to use in this pursuit.
+Talleyrand: The primer serum was the true trick. We worked out the other parts years ago. You agreed to be the host? You are a good friend. I would do it myself if I had not been stripped of my biotic abilities.
+-> I had another question.
+    <<jump QuestionsForTheOutcastMotile_QA>>
+-> [leave](Leave)[/leave] I should go.
+===
+
+title: CureForZinniaQuestions
+---
+<<if get_quantity_of_item_player_has("NimTreeHangerSample") > 0 && get_quantity_of_item_player_has("ZinniasPrimerSerumB") > 0>>
+    -> I talked to Zinnia, the Phytoid living in the Hot Springs. I have the ingredients Zinnia said I needed for a treatment. She said you would try to help me formulate the serum? <<if !(get_scenario_flag_value("HelpingZinniaWithCure","CraftedTheInjectableCure") == true)>>
+        {$nameOfDiplomat}: Well done! Let's get that serum concocted. Be right back.
+        <<trigger_fade_out>>
+        <<wait  2>>
+        <<trigger_fade_in>>
+        <<wait  1>>
+        {$nameOfDiplomat}: Here is the finished serum. Good luck and be careful.
+        <<remove_player_items "NimTreeHangerSample" 1>>
+        <<remove_player_items "ZinniasPrimerSerumB" 1>>
+        <<set_scenario_flag_value "HelpingZinniaWithCure" "CraftedTheInjectableCure" true>>
+        <<give_player_item "ZinniasCureSyringeObject" 1>>
+    -> I do have some other questions.
+        <<jump QuestionsForTheOutcastMotile_QA>>
+    -> [leave](Leave)[/leave] I have to go. I'll be seeing you.
+<<else>>
+    -> I talked to Zinnia at the hot springs. She said you could help with the cure to the blight that afflicts her kind. <<if !(get_scenario_flag_value("HelpingZinniaWithCure","CraftedTheInjectableCure") == true)>>
+        <<jump QuestionsForTheOutcastMotileZinnia>>
+    -> I thank you. I do have some questions.
+        <<jump QuestionsForTheOutcastMotile_QA>>
+    -> [leave](Leave)[/leave] I have to go. I'll be seeing you.
+<<endif>>
+===
+
+
+
+title: QuestionsForTheOutcastMotile_QA
+---
+// -> What now? <<once if !get_scenario_flag_value("InitialScenario", "AgreedToRescueAlaan")>>
+//     <<jump AssemblingADelegationForPeace>>
+-> About your partner Ala'an... <<if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    <<jump QuestionsOutcastStore>>
+-> About the cure for Zinnia... <<if get_scenario_flag_value("HelpingZinniaWithCure", "HasStartedQuest")>>
+    <<jump CureForZinniaQuestions>>
+-> What is this place? <<once>>
+    <<jump FormerPlaceOfWorshipChapel>>
+-> Ask about the surrounding area <<once>>
+    {$nameOfDiplomat}: To the north is the true no man's land. Not much reason to go there, except that beyond it is the only way back to the crystal palace, the seat of Kin rule in Midsheol.
+    {$nameOfDiplomat}: To the south is human controlled territory, as you may know. For one such as me, and I suspect for you, tis barred to us.
+    <<jump QuestionsForTheOutcastMotile_QA>>
+-> Are you running a store here? <<once>>
+    {$nameOfDiplomat}: It is not currently much of a store. These are hard times, and we get so few travelers these days. It used to be quite the bustling little local hub.
+    {$nameOfDiplomat}: On top of that, my former business partner, Ala'an, was captured by local slavers. 
+    <<jump QuestionsForTheOutcastMotile_QA>>
+-> Anything else I can do to help? <<once if !get_scenario_flag_value("HelpingZinniaWithCure", "HasStartedQuest")>>
+    <<jump AnythingElseICanHelpWithHylic>>
+-> What are the Kin really? My memories are still coming back in bits and pieces. But everywhere I go I find their influence. 
+    {$nameOfDiplomat}: Three species: Keepers, the Cores, and the Motiles, evolved as a unity millions of years ago. Their covenant is ancient.
+    {$nameOfDiplomat}: The Kinship dominated this world for untold millenia. Once, their city states dotted the surface.
+    {$nameOfDiplomat}: Gradually, the surface's life bearing capacity gave out. A series of battles between ancient kingdoms is known as the Scalding.
+    {$nameOfDiplomat}: Terrible destructive weapons were used. This threw the already weakened ecosphere into a death spiral. There was no choice but to abandon the surface.
+    {$nameOfDiplomat}: We've lived underground ever since. Some feuds got discarded.
+    {$nameOfDiplomat}: I am one who objects to indiscriminate slaughter. For that I am outcast and cut off from the Kinship. Astray as I am, I must get by without the Womb Keepers' gentle caress.
+    <<jump AskAboutSpecificKinSpecies>>
+-> [leave](Leave)[/leave]
+===

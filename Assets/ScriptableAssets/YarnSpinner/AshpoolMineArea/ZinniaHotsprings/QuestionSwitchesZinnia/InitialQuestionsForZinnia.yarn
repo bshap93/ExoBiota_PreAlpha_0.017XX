@@ -1,0 +1,48 @@
+title: QuestionsForZinniaSwitch
+color: green
+position: -247,-185
+---
+-> I'm surprised you didn't attack me like others of your kind. <<once>>
+    <<jump ZinniaExplainsOurFirstQuestion>>
+<<if visited("ZinniaExplainsOurFirstQuestion_QA")>>
+    <<jump ZinniaExplainsOurFirstQuestion_QA>>
+<<endif>>
+===
+
+title: ZinniaExplainsOurFirstQuestion_QA
+position: 101,-310
+---
+-> Why did they attack me? <<once>>
+    <<jump PreZinniaExplainsWeedOutlook>>
+-> Have you tried using the water to heal them? <<once if visited("PreZinniaExplainsWeedOutlook")>>
+    <<jump ZinniaTalksAboutHealingSisters>>
+-> What caused the sickness? <<once if visited("PreZinniaExplainsWeedOutlook")>>
+    <<jump WhyDidTheSicknessHappen>>
+-> So, all of you are sentient? <<once if visited("PreZinniaExplainsWeedOutlook")>>
+    <<jump ZinniaIsSentient>>
+->  [leave](Leave)[/leave] I should go.
+===
+
+title: PreZinniaExplainsWeedOutlook
+---
+Zinnia: They are sick. They cannot help their frenzied state.
+Zinnia: As long as I stay bathing in these spring waters I will remain the well-mannered Phytoid you see before you.
+<<jump ZinniaExplainsOurFirstQuestion_QA>>
+===
+
+
+title: ZinniaIsSentient
+position: 437,-328
+---
+Zinnia: Aye. We were in these caves in the time before the Scalding forced the Kin underground.
+Recovering Hippocampus: [observe]The Scalding refers to the event or series of calamities that left the surface of this world dead and airless, its exact date lost to time.[/observe]
+<<jump QuestionsForZinniaSwitch>>
+===
+
+title: WhyDidTheSicknessHappen
+---
+Zinnia: The Kinship [coulddefine]Cleansers[/coulddefine] released the contagion. 
+<<trigger_aquire_journal_entry "TheScalding01">>
+Zinnia: They wield their inborn genetic engineering prowess to terrible effect, for any beings they deem to be pests, or resistant to their dominion.
+<<jump QuestionsForZinniaSwitch>>
+===

@@ -1,0 +1,97 @@
+title: QuestionsOutcastStore
+---
+-> I'll do it. I'll do what I can to rescue Ala'an. <<once if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed") && visited("DiplomatTalksAboutDelegation_QA_Cont_02")>>
+    <<set_scenario_started "MineRescueAlaanScenario">>
+    <<set_scenario_flag_value "InitialScenario" "AgreedToRescueAlaan" true>>
+    <<trigger_aquire_journal_entry "IAgreedToRescueAlaan">>
+    {$nameOfDiplomat}: That's great! Really. I have a good feeling that you could get him released peacefully.
+    -> I need to clarify some things first.
+        {$nameOfDiplomat}: Of course...
+        <<jump QuestionsOutcastStore>>
+    -> [leave](Leave)[/leave]
+-> What now? <<once if visited("TalleyrandExplainsHisViewpoint")>>
+    <<jump AssemblingADelegationForPeace_DS1>>
+-> Tell me about these slavers. <<once if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    {$nameOfDiplomat}: Yes, in Midsheol, we have quite the problem with outcast Hylics and extrajudicial Psions forming their own tight knit communities and taking to capturing slaves.
+    {$nameOfDiplomat}: This 'Pod', as we call these rogue slaver rings comprised of Outcast Kin Hylics and extrajudicial Psions, have settled in those mines. 
+    <<jump TellMeAboutTheSlavers_QA>>
+-> Where did they take him? <<once if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    {$nameOfDiplomat}: Likely, the [location]Magnium Mines[/location] beneath Ashpool Springs. There is a service elevator that transports personnel between the Springs and the Mine.
+    {$nameOfDiplomat}: My partner was kidnapped near the gate which leads to Human controlled territory. He was out retrieving sap from the [coulddefine]Nimensis[/coulddefine] tree there.
+    {$nameOfDiplomat}: There is an elevator that should still work on the far side of the cavern to the south-west.
+    <<trigger_aquire_journal_entry "ElevatorToMagniumMines">>
+    <<jump QuestionsOutcastStore>>
+-> Your friend is a human Hybrid? <<once if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    {$nameOfDiplomat}: Yes. He's a Hybrid. He's genetically only maybe a third [coulddefine]Hylic[/coulddefine] but I see him as just as Hylic as I. You'll like him too. He has the best of humanity in him too, I believe.
+    <<jump QuestionsOutcastStore>>
+-> You'd open your store again if your friend was freed and able to return here? <<once if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    Outcast Hylic Diplomat: Yes, absolutely. Though most of my efforts these days are toward mediation and diplomacy, the store is a service I like to offer other peoples of Midsheol.
+    <<jump QuestionsOutcastStore>>
+-> Anything else I can do to help? <<once if !(get_scenario_flag_value("HelpingZinniaWithCure", "HasStartedQuest"))>>
+    <<jump AnythingElseICanHelpWithHylic>>
+-> About the quest to help Zinnia? <<if get_scenario_flag_value("HelpingZinniaWithCure", "HasStartedQuest")>>
+    <<jump CureForZinniaQuestions>>
+-> I had another question.
+    <<jump QuestionsForTheOutcastMotile_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: AnythingElseICanHelpWithHylic
+---
+{$nameOfDiplomat}: I'd like to get a statement of support from the [coulddefine]Phytoids[/coulddefine]. The Kin barely see them as sentient but I see them as peers and would not exclude them from this.
+{$nameOfDiplomat}: I'd start by talking to [charactername]Zinnia[/charactername]. She resides right here in Ashpool Springs. Her people are experiencing an unfortunate pandemic right now.
+{$nameOfDiplomat}: She's been holed up, in quarantine, in her home by the hot springs. 
+{$nameOfDiplomat}: As I understand it, humans cannot carry or contract the illness affecting her kind, so I'm sure she'd welcome you if you were to drop by.
+<<trigger_aquire_journal_entry "TalleyRandMentionedHSZinnia">>
+<<jump QuestionsOutcastStore>>
+===
+
+
+title: TellMeAboutTheSlavers_QA
+---
+-> They enslave their own kind, Hylics like you? Keepers like the so-called 'Womb-Keeper'?
+    {$nameOfDiplomat}: No, actually. Or it's not too common. Actually the biggest cohort by far is human hybrids. 
+    -> Hybrids?
+        {$nameOfDiplomat}: Indeed. The Psions are masterful genetic engineers. They create the breed of humanoid you'll no doubt encounter in Midsheol.
+        {$nameOfDiplomat}: I know not the exact formula they use, but the end result is part human, part Hylic. 
+        {$nameOfDiplomat}: Humans for their willingness to follow orders and perform manual labor, and Hylics for psychic bonds with Kin Psions, and familiarity.
+        <<jump QuestionsOutcastStore>>
+    -> Why don't they take Hylic slaves?
+        {$nameOfDiplomat}: Hybrids are easy for a Psion to control. They were created by Psions to be thus. On the other hand, most Hylics serve Psions out of loyalty and filial piety.
+        {$nameOfDiplomat}: They cannot do much if a Hylic becomes no longer loyal, which they know is what will happen if they try to enslave that Hylic.
+        <<jump QuestionsOutcastStore>>
+    -> What about me?
+        {$nameOfDiplomat}: You're still human. But, you have the stink of Psion bioengineering and newly had Exobiotic ability. I'm really not sure what their intention was for you. 
+        {$nameOfDiplomat}: However, they will have known that your fellow humans would not allow you back. Beyond that, I'm just speculating. 
+        {$nameOfDiplomat}: Curious anyway, that that 'Womb Keeper' fellow mentioned me when giving you advice on where to go.
+        -> Why curious?
+            {$nameOfDiplomat}: Curious because I'm trying to work out its allegiances. It clearly knew about the ambush on your team. It was right there to receive a few of you into its care.
+            {$nameOfDiplomat}: I have to remain a bit suspicious of you, sorry to say, until I puzzle this out. The Psions are more than capable of embedding latent instructions into you to harm me.
+            {$nameOfDiplomat}: On the other hand, you seem all right, and I hope for your sake that doesn't happen. Then again, you seem useful and the Psion could be secretly aiding me. Curious indeed.
+            -> Wait, I didn't tell you about where the Womb Keeper fellow told me to go...
+                {$nameOfDiplomat}: You're forgetting how this works. We aren't making sounds at each other like you humans do to communicate. To some extent, I can pry. 
+                -> You can read my mind? Shit!
+                    {$nameOfDiplomat}: No, no don't worry. I basically can retrieve information that you'd be willing to give me anyway. It goes the other way also.
+                        -> Yes, I was wondering a little about that. It seemed like I was just speculating but now that I think about it, it's not. I know things. You were born in Shadir. Right?
+                            {$nameOfDiplomat}: Right! Bravo. You're learning to trust knowledge gotten that way. Can be very useful, I think you'll find.
+                                <<jump TellMeAboutTheSlavers_QA>>
+    -> I had another question.
+        <<jump TellMeAboutTheSlavers_QA>>
+-> Are you at risk here? <<once>>
+    {$nameOfDiplomat}: In Midsheol, there is always risk. However, in my case they mostly leave me and this Chapel alone.
+    <<jump QuestionsOutcastStore>>
+-> Where are these slavers? <<once>>
+    {$nameOfDiplomat}: I'm well aware of an Outcast Kin slaver ring down in the Magnium mines beneath Ashpool Springs.
+    {$nameOfDiplomat}: Others stay on the move, raid Hybrid settlements, buying and selling to other Pods in Midsheol.
+    <<trigger_aquire_journal_entry "MagniumSlaveCrewText">>
+    <<jump QuestionsOutcastStore>>
+-> Do they not have robots? Automatons? Why must they use biological slaves?
+    {$nameOfDiplomat}: No, they do not use automatons. Your disastrous Pneumatics War might be seen as a lesson for all. The Psions or Keepers, for their part, never needed any such machines.
+    {$nameOfDiplomat}: They have always posessed innate abilities in genetic engineering, and naturally they used it to generate a subservient workforce.
+    -> That all seems familiar. My brain is still recompiling its long term memories, like the Psion said. What else can you tell me about the Pneumatics War?
+        <<jump ThePneumaticsWarStub>>
+    -> I had another question.
+        <<jump QuestionsOutcastStore>>
+-> I had another question.
+    <<jump QuestionsForTheOutcastMotile_QA>>
+===

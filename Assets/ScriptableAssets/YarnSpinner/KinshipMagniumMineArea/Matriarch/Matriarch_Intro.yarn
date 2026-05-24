@@ -1,0 +1,200 @@
+title: Matriarch_Intro_01
+---
+<<if has_npc_been_contacted("Matriarch")>>
+    Matriarch: Come in, human, I would speak with you now. What is it I can do for you?
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "MatriarchLetsAlaanGoFree")>>
+        <<jump Matriarch_Intro_02A_QA2>>
+    <<elseif get_scenario_flag_value("MineRescueAlaanScenario", "WeAgreedToGetMatriarchIntel")>>
+        <<jump Matriarch_Intro_02B_JustOptions>>
+    <<else>>
+        <<jump Matriarch_Intro_02A_QA>>
+    <<endif>>
+<<else>>
+    <<make_contact_with_npc "Matriarch">>
+    <<jump Matriarch_Intro_02A>>
+<<endif>>
+===
+
+title: Matriarch_Intro_02B_JustOptions
+---
+-> I don't have the information yet. <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton") == false>>
+    Matriarch: Well, get to it, human. I haven't got time to chat about nothing.
+-> I have information on him to give you. [itemrequirement](Intel on Neumatic Agent{get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement] <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton") == true>>
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        Matriarch: That is actually all I need. Ah! Finally I can be rid of him.
+        <<jump BeRidOfAlaan>>
+    <<elseif has_npc_been_contacted("NeumaticAgent01")>>
+        Matriarch: Ok, so that's not helping me. You'll need to get more information about what he's planning.
+        <<jump YouGottaGetMoreIntel>>
+    <<else>>
+        Matriarch: You'll find him to the north. Back the way you came, past the elevator. 
+        <<jump YouGottaGetMoreIntel>>
+    <<endif>>
+-> I have a question first.
+    <<jump Matriarch_Intro_02C_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: Matriarch_Intro_02A
+---
+Matriarch: Come in, human, I would speak with you now. What is it I can do for you?
+Matriarch: Yes, yes. I got my strange sibling's notes over the regional telegraphic channels. You know her as 'Womb Keeper'.
+Matriarch: You're here about Ala'an, the Hybrid, right?
+Matriarch: Well, then, let's discuss it. How can I help?
+<<jump Matriarch_Intro_02A_QA>>
+===
+
+title: Matriarch_Intro_02A_QA
+---
+-> I'd like to work out a way to get Ala'an free. I'm willing to pay for his freedom.
+    <<jump Matriarch_Intro_02B>>
+===
+
+title: Matriarch_Intro_02A_QA2
+---
+Matriarch: [charactername]Ala'an[/charactername] is free to go. Just let him out of lockup. My guards will not bother him on the way out.
+-> I had a question.
+    <<jump Matriarch_Intro_02C_QA>>
+-> [leave](Leave)[/leave]
+===
+
+
+
+title: Matriarch_Intro_02B
+---
+Matriarch: Let me tell you about Ala'an... That one, I swear on the depths, he causes our little collective no end of grief! 
+Matriarch: And I suppose you're here on behalf of Talleyrand. Yes, don't deny it. That Hylic along with that Ala'an. The stress!
+-> Yes, um, your Matriarchy. I'm glad we both understand each other.
+Matriarch: Of course, Ala'an is my possession. One I had thought to make a sort of advisor to me here. To think I honored him thus!
+Matriarch: I knew he would be useless in the mines as a laborer, and now I see that he is totally useless to me.
+Matriarch: And yet, I've gotten used to having him around. I had him locked in a cage in the storeroom after his last scathing volley of hateful vitriol.
+-> I'll pay you for him. It seems you'd like him gone anyway.
+Matriarch: But you have such little money. [observe](Your Technoplume betrays your poverty)[/observe]
+Matriarch: There are other ways you could earn his freedom. You could replace him with an equally useless Hybrid thrall. That would be impossible, sad to say.
+Matriarch: No, I suspect you have some information I want, and if you give it, I'd be willing to send little Ala'an on his way.
+Matriarch: I would part with Ala'an if you could get me information about a certain [charactername]Neumatic[/charactername] spy.
+<<if has_npc_been_contacted("NeumaticAgent01")>>
+    Matriarch: Yes, you've already spoken with the one that I mean.
+<<endif>>
+Matriarch: What do you say? You have no allegiance to this agent of the [coulddefine]Neumatic Mind[/coulddefine].
+Matriarch: I need to know what he is doing there. I fear he's planning a raid of our facility.
+<<trigger_aquire_journal_entry "MatriarchFearsRaid">>
+<<if has_npc_been_contacted("NeumaticAgent01") || get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        -> I have some valuable information pertaining to a certain [charactername]Neumatic Automaton[/charactername].
+            <<jump BeRidOfAlaan>>
+        -> [directive](Lie)[/directive]I have no idea who you mean.
+            <<jump NoIdeaWhoYouMean>>
+    <<else>>
+        -> Yes I met the one you speak of.
+            <<jump WouldTakeInformationAboutNeumatOuterHylic>>
+        -> [directive](Lie)[/directive]I have no idea who you mean.
+            <<jump NoIdeaWhoYouMean>>
+    <<endif>>
+<<else>>
+    -> Ok, I'll do it.
+        <<jump YouGottaGetMoreIntel>>
+    -> I have no idea who you mean.
+        <<jump NoIdeaWhoYouMean>>
+<<endif>>
+-> I have information on him to give you. [itemrequirement](Intel on Neumatic Agent{get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement]
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        Matriarch: That is actually all I need. Ah! Finally I can be rid of him.
+        <<jump BeRidOfAlaan>>
+    <<elseif has_npc_been_contacted("NeumaticAgent01")>>
+        Matriarch: Ok, so that's not helping me. You'll need to get more information about what he's planning.
+        <<jump YouGottaGetMoreIntel>>
+    <<else>>
+        Matriarch: You'll find him to the north. Back the way you came, past the elevator. 
+        <<jump YouGottaGetMoreIntel>>
+    <<endif>>
+-> I have a question first.
+    <<jump Matriarch_Intro_02C_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: Matriarch_Intro_02B_Alt
+---
+-> I have information on him to give you. [itemrequirement](Intel on Neumatic Agent{get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")})[/itemrequirement]
+    <<if get_scenario_flag_value("MineRescueAlaanScenario", "GotIntelligenceOnNeumaticAutomaton")>>
+        Matriarch: That is actually all I need. Ah! Finally I can be rid of him.
+        <<jump BeRidOfAlaan>>
+    // <<elseif get_scenario_counter_value("MineRescueAlaanScenario", "IntelligenceOnNeumaticAutomaton") >= 1>>
+    //     Matriarch: Ok, that's a good start but I need you to go deeper. I really need to know what he's planning.
+    //     <<jump YouGottaGetMoreIntel>>
+    <<elseif has_npc_been_contacted("NeumaticAgent01")>>
+        Matriarch: Good, you've met the Automaton. You'll need to get more information about what he's planning.
+        <<jump YouGottaGetMoreIntel>>
+    <<else>>
+        Matriarch: You'll find him to the north. Back the way you came, past the elevator. 
+        <<jump YouGottaGetMoreIntel>>
+    <<endif>>
+-> I have a question first.
+    <<jump Matriarch_Intro_02C_QA>>
+-> [leave](Leave)[/leave]
+===
+
+title: BeRidOfAlaan
+---
+Matriarch: Let's see here... 
+<<wait 1>>
+Matriarch: Yes, mhm... Yes, this will do fine. Not the [shake]best[/shake] intel, but lucky for you, this does help me.
+Matriarch: And I am ready to be rid of Ala'an and his ingracious disposition.
+<<play_dialogue_beat_feedback "Success">>
+Matriarch: [success](Success)[/success] [charactername]Ala'an[/charactername] is free to go. Just let him out of lockup. My guards will not bother him on the way out.
+Matriarch: He's on the left on your way out. I've released the locks.
+<<set_scenario_flag_value "MineRescueAlaanScenario" "MatriarchLetsAlaanGoFree" true>>
+===
+
+title: NoIdeaWhoYouMean
+---
+Matriarch: Ok, to the north, back the way you came, beyond the elevator, is a certain agent we've been keeping an eye on.
+Matriarch: Just go and talk to him. Try to get at what he's doing and planning.
+-> Ok, I'll do it.
+    <<jump YouGottaGetMoreIntel>>
+-> I don't want to do this.
+    Matriarch: Ok, look I'll part with him for 1500 Neumats. But seriously, getting the information is easy. A lot easier than making that much money.
+    Matriarch: It's up to you though, human.
+    -> [leave](Leave)[/leave]
+    -> On second thought...
+        <<jump Matriarch_Intro_02B_Alt>>
+===
+
+title: YouGottaGetMoreIntel
+---
+Matriarch: Good! Human, I hope we can help each other. Remember, do not tell him we have had this little talk.
+<<set_scenario_flag_value "MineRescueAlaanScenario" "WeAgreedToGetMatriarchIntel" true>>
+Matriarch: You may take the northerly way back to the abandoned village if you like.
+===
+
+
+title: Matriarch_Intro_02C_QA
+---
+Matriarch: Quickly, now. What do you want to know?
+-> You're the [charactername]Womb Keeper's[/charactername] sister?
+    Matriarch: We share a cohort. We don't have only two parents. It's a fair but more nuanced than human siblingship.
+    Matriarch: That's not her real name. Why she uses that absurd moniker is beyond me. 
+    -> You go by [charactername]Matriarch[/charactername]... and that's not absurd?
+        Matriarch: Absolutely not! Yes, it's a human word. But at least it doesn't refer to the, um, insides of your ridiculous birthing apparatus.
+        -> Ok. Fair enough. This isn't what I am here to discuss...
+            <<jump Matriarch_Intro_02C_QA>>
+-> What is this Automaton really?
+    Matriarch: It's a person. An individual. Sort of. They create self-contained artificial persons, then assign them to a chassis.
+    Matriarch: Its mind resides not in the automata, but the automata is built with data lanes to communicate with the greater Mind.
+    -> How do they know how an individual even works if they are part of one great mind?
+        Matriarch: They study the minds of true biological individuals and model their creations on them. 
+        Matriarch: Ever since the Neumat started studying humans, you have become their model for an individual mind.
+        -> Why humans?
+            Matriarch: Humans are more self-contained and isolated than we Psions or the Hylics. You fascinate the Neumat mind.
+            Matriarch: I don't understand what they think is so great about being like that. Isolated and alone. 
+            Matriarch: Nevertheless, they try to emulate and improve upon you.
+        -> I had another question.
+            <<jump Matriarch_Intro_02C_QA>>
+    -> How can they operate the automata.
+        Matriarch: Entangled data particles utilize data lanes with hardwired input and output that can only ever be used by that particular individual.
+        Matriarch: At any one time, about 8 or 9 Neumats are occupied with the operation of a remote agent.
+    -> I had another question.
+        <<jump Matriarch_Intro_02C_QA>>
+-> Move on.
+    <<jump Matriarch_Intro_02B_Alt>>
+===

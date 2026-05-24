@@ -1,0 +1,18 @@
+title: WeaponCraftingStation01
+---
+Weapon Upgrade Station: Choose a weapon to upgrade:
+-> Basic Spear <<if player_has("SpearBase01")>>
+    <<jump UpgradeSpearToDoubleBlade>>
+-> [leave](Leave)[/leave]
+===
+
+title: UpgradeSpearToDoubleBlade
+---
+Station: Has Upgrade Component: [itemrequirement]{player_has("SpearBladesUpgrade")}[/itemrequirement], [itemrequirement]Scrap: {get_secondary_balance()}/5[/itemrequirement]
+-> Upgrade your Spear with the Double Blade Component <<if player_has("SpearBladesUpgrade") && get_secondary_balance() >= 5>>
+    <<remove_player_resources 1 5.0>>
+    <<remove_player_items "SpearBase01" 1>>
+    <<remove_player_items "SpearBladesUpgrade" 1>>
+    <<give_player_item "DoubleBladedPolearm01" 1>>
+-> [leave](Leave)[/leave]
+===

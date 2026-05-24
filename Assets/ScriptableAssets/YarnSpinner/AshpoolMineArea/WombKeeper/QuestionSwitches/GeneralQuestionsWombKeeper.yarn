@@ -1,0 +1,15 @@
+title: WombKeeperDialogue01A_QA
+position: -108,-349
+---
+-> What is this place? <<once>>
+    <<jump WombKeeperDialogue02B>>
+-> Where should I go? <<once>>
+    <<jump AndWhereShouldIGo>>
+-> About my situation...
+    <<jump WombKeeperDialogue02B_QA>>
+-> How do I get out of this facility? <<once>>
+    Womb Keeper: Interact with the terminal in the room across from this one. 
+    Womb Keeper: It will help you recall some of your memories and make you ready to leave.
+    <<jump WombKeeperDialogue01A_QA>>
+-> [leave](Leave)[/leave]
+===

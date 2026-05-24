@@ -1,0 +1,82 @@
+title: TalleyrandExplainsHisViewpoint
+---
+{$nameOfDiplomat}: I have often acted as a go-between for humans, [coulddefine]old-blood[/coulddefine] hybrids, the Kinship itself.
+{$nameOfDiplomat}: Anyway, enough about me. Let's talk about you.
+{$nameOfDiplomat}: You're in a bit of a bad spot, but I'm here to help.
+{$nameOfDiplomat}: I was in telegraph communications with your former [coulddefine]Restoration[/coulddefine] team up until the ambush.
+{$nameOfDiplomat}: I was... very sorry to hear what happened. Your team, ambushed here in [location]Ashpool Springs[/location]. 
+{$nameOfDiplomat}: Even if this region isn't exactly safe, it's a mess.
+{$nameOfDiplomat}: Your delegation was on its way [location]here[/location], to rest before heading on to the Kin border to the North.
+{$nameOfDiplomat}: No one I've spoken with really knows who actually ambushed your team. 
+{$nameOfDiplomat}: Everyone hopes it wasn't the [coulddefine]Kinship[/coulddefine]. No one can afford a war right now.
+{$nameOfDiplomat}: Your diplomat and I agreed that the time was right to re-establish human-Kin diplomatic relations.
+{$nameOfDiplomat}: It seems someone wants to stop it from happening.
+<<set_dialogue_cancel_enabled true>>
+<<jump QuestionsOutcastStore>>
+===
+
+title: AssemblingADelegationForPeace
+when: get_scenario_flag_value("MineRescueAlaanScenario","AlaanIsFreed")
+---
+-> What now?
+    <<jump AssemblingADelegationForPeace_DS1>>
+===
+
+title: AssemblingADelegationForPeace_DS1
+---
+{$nameOfDiplomat}: We should continue assembling the delegation. A lot rides on it, especially now.
+{$nameOfDiplomat}: We will need a representative from the hybrids, and each of the three Kin species.
+{$nameOfDiplomat}: You've already gotten Ala'an back. I cannot begin to express my gratitude. In addition..
+<<jump AssemblingADelegationForPeace_QA2>>
+===
+
+title: AssemblingADelegationForPeace
+when: !get_scenario_flag_value("MineRescueAlaanScenario","AlaanIsFreed")
+---
+{$nameOfDiplomat}: We should continue assembling the delegation. A lot rides on it, especially now.
+{$nameOfDiplomat}: We will need a representative from each of the three Kin species.
+{$nameOfDiplomat}: It's a lot to manage alone... I did had a partner until recently.
+<<jump AssemblingADelegationForPeace_QA2>>
+===
+
+
+title: AssemblingADelegationForPeace_QA2
+---
+{$nameOfDiplomat}: Things are very delicate right now. Your Restoration Coalition hasn't released a statement.
+{$nameOfDiplomat}: That's probably good. They would have if they were convinced this was a Kinship attack.
+{$nameOfDiplomat}: We should prepare for both eventualities, whether it was or wasn't the Kin Federation.
+<<if !get_scenario_flag_value("MineRescueAlaanScenario", "AlaanIsFreed")>>
+    <<jump DiplomatTalksAboutDelegation_QA>>
+<<else>>
+    <<jump QuestionsOutcastStore>>
+<<endif>>
+===
+
+
+title: DiplomatTalksAboutDelegation_QA
+---
+-> What happened to your partner?
+    {$nameOfDiplomat}: My partner's name is Ala'an. He is a kind and diligent partner. He's also a human-alien hybrid. The Kin establishment see such people as no more than slaves.
+    {$nameOfDiplomat}: The group led by the one known as [charactername]The Matriarch[/charactername] captured him a few days ago.
+    {$nameOfDiplomat}: Our first task is to liberating him. He is a vital member of our delegation, serving as the go-between for other Hybrid enclaves.
+    {$nameOfDiplomat}: He is my friend, and in trouble. He's not the sort to take to forced labor, but they may try to break him.
+    <<jump DiplomatTalksAboutDelegation_QA_Cont>>
+===
+
+title: DiplomatTalksAboutDelegation_QA_Cont
+---
+-> Why can't you? <<once>>
+    {$nameOfDiplomat}: As an outcast of the Kin, I am forbidden from intervening in affairs of a [coulddefine]Psion[/coulddefine] such as The Matriarch.
+    {$nameOfDiplomat}: I am chemically bound by oaths to my former people. 
+    {$nameOfDiplomat}: As a [coulddefine]Hylic[/coulddefine], I have mechanisms bred into my psyche which bind me to my oaths.
+    <<jump DiplomatTalksAboutDelegation_QA_Cont_02>>
+-> [proceed](Proceed)[/proceed]
+    <<jump DiplomatTalksAboutDelegation_QA_Cont_02>>
+===
+
+title: DiplomatTalksAboutDelegation_QA_Cont_02
+---
+{$nameOfDiplomat}: Would you try to help Ala'an get free? He would be a great help to you as well as I in this whole mess.
+<<set_dialogue_cancel_enabled true>>
+<<jump QuestionsOutcastStore>>
+===

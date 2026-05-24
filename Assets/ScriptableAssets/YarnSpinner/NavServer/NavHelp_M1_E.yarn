@@ -1,0 +1,44 @@
+
+
+title: NavHelp_M1_E
+---
+<<trigger_aquire_journal_entry "IntroNavigationTerminals">>
+-> Save my game here
+    <<jump SaveMyGameAtNavHolo>>
+-> Can I get directions?
+    <<jump NavHelp_M1_E2>>
+-> [leave](Leave)[/leave]
+===
+
+title: NavHelp_M1_E2
+---
+Navigation Server: What direction?
+-> North
+    <<jump NavHelp_M1_North>>
+-> South
+    <<jump NavHelp_M1_South>>
+-> [directive](Back)[/directive]
+    <<jump NavHelp_M1_E>>
+-> [leave](Leave)[/leave]
+===
+
+title: SaveMyGameAtNavHolo
+---
+Navigation Terminal: Saving Game...
+<<wait  2>>
+<<set_last_spawn_point>>
+<<save_game>>
+Navigation Terminal: Game Saved!
+===
+
+title: NavHelp_M1_North
+---
+Navigation Server: Lower Levels
+===
+
+
+title: NavHelp_M1_South
+---
+Navigation Server: Forward Operating Base
+===
+
